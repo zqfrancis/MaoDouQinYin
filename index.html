@@ -58,6 +58,15 @@
   .demorow{display:flex;gap:8px;margin-top:8px;align-items:center}
   .demorow input[type=range]{flex:1}
   #demoNow{font-size:14px;font-weight:700;min-height:22px;margin-top:8px}
+  /* v0.1.20 儿童简洁版：大段说明收进小问号，点开才看 */
+  .cardtitle{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:16px}
+  .helpbtn{width:24px;height:24px;border-radius:50%;border:1px solid #e0c9a8;background:#fff8ee;color:#8a6d4d;font-size:14px;font-weight:700;line-height:1;cursor:pointer;padding:0;flex:none}
+  .helpbtn.open{background:#e67e22;color:#fff;border-color:#e67e22}
+  .helpbox{display:none;font-size:13px;color:#8a6d4d;line-height:1.6;margin:8px 0 0;background:#fff8ee;border:1px dashed #e0c9a8;border-radius:12px;padding:10px 12px}
+  .helpbox.open{display:block}
+  .kid{padding:16px 12px;font-size:19px}
+  button.big{padding:16px;font-size:18px;border-radius:16px}
+  .smallbtn{padding:8px 12px;font-size:14px;border-radius:12px}
 </style>
 </head>
 <body>
@@ -79,24 +88,42 @@
   </div>
 
   <div class="card">
-    <div class="row"><span data-i18n="piece">曲目库</span><button class="smallbtn" id="pieceDelBtn" data-i18n="piece_del">删除曲子</button></div>
-    <p style="font-size:13px;color:#8a6d4d;margin:6px 0 0;line-height:1.6" data-i18n="piece_tip">先选一首曲子再开始练琴：选中的曲子只显示它自己的乐谱照片，选中的状态下新加的照片会自动归到这首曲子。</p>
+    <div class="row"><span class="cardtitle"><span data-i18n="timer_title">练琴计时</span><button class="helpbtn" data-help="timer" aria-label="说明 / Help" aria-expanded="false">?</button></span></div>
+    <div class="timer">
+      <div id="time">00:00</div>
+      <div><span id="status" class="nosound" data-i18n="st_idle">未开始</span></div>
+      <div class="note"><span id="noteName">—</span> <small id="noteFreq"></small></div>
+    </div>
+    <div class="meter"><div id="level"></div></div>
+    <div class="meta"><span id="micState" data-i18n="mic_off">麦克风：未开启</span><span id="todayTotal"></span></div>
+    <div id="debug" class="helpbox" data-helpbox="timer" style="font-size:12px;word-break:break-all">调试：未开始</div>
+    <div class="btns">
+      <button class="big" id="startBtn" data-i18n="start">▶ 开始练琴</button>
+      <button class="big" id="pauseBtn" disabled data-i18n="pause">⏸ 暂停</button>
+      <button class="big" id="endBtn" disabled data-i18n="end">■ 结束</button>
+    </div>
+    <p class="helpbox" data-helpbox="timer" data-i18n="tip">把手机放在琴边，点开始后只有听到正常弹琴声才计时。乱弹、说话、走开都不计。</p>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="cardtitle"><span data-i18n="piece">曲目库</span><button class="helpbtn" data-help="piece" aria-label="说明 / Help" aria-expanded="false">?</button></span><button class="smallbtn" id="pieceDelBtn" data-i18n="piece_del">删除曲子</button></div>
+    <p class="helpbox" data-helpbox="piece" data-i18n="piece_tip">先选一首曲子再开始练琴：选中的曲子只显示它自己的乐谱照片，选中的状态下新加的照片会自动归到这首曲子。</p>
     <div style="display:flex;gap:8px;margin-top:8px"><input class="pieceinput" id="pieceName" data-i18n-placeholder="piece_name_ph" placeholder="曲子名字，如：小星星"><button class="smallbtn" id="pieceAddBtn" data-i18n="piece_add">＋ 新建曲子</button></div>
     <select class="piecesel" id="pieceSelect"></select>
     <p style="font-size:13px;color:#8a6d4d;margin:8px 0 0" id="pieceInfo"></p>
   </div>
 
   <div class="card">
-    <div class="row"><span data-i18n="score">乐谱照片</span><span style="display:flex;gap:6px"><button class="smallbtn" id="scoreAddBtn" data-i18n="score_add">＋ 添加照片</button><button class="smallbtn" id="scoreCameraBtn" data-i18n="score_camera">📷 拍照</button></span></div>
+    <div class="row"><span class="cardtitle"><span data-i18n="score">乐谱照片</span><button class="helpbtn" data-help="score" aria-label="说明 / Help" aria-expanded="false">?</button></span><span style="display:flex;gap:6px"><button class="smallbtn" id="scoreAddBtn" data-i18n="score_add">＋ 添加照片</button><button class="smallbtn" id="scoreCameraBtn" data-i18n="score_camera">📷 拍照</button></span></div>
     <input type="file" id="scoreFile" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
     <input type="file" id="scoreCamera" accept="image/*" capture="environment" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
-    <p style="font-size:13px;color:#8a6d4d;margin:6px 0 0;line-height:1.6" data-i18n="score_tip">给当前孩子贴一张乐谱照片，练琴时放在旁边看。照片只存在这台设备上，不上传服务器。</p>
+    <p class="helpbox" data-helpbox="score" data-i18n="score_tip">给当前孩子贴一张乐谱照片，练琴时放在旁边看。照片只存在这台设备上，不上传服务器。</p>
     <div class="photos" id="scorePhotos"></div>
   </div>
 
   <div class="card">
-    <div class="row"><span data-i18n="demo">示范弹奏</span><span style="display:flex;gap:6px"><button class="smallbtn" id="demoExampleBtn" data-i18n="demo_example">填入示例</button><button class="smallbtn" id="demoStopBtn" data-i18n="demo_stop">■ 停止</button></span></div>
-    <p style="font-size:13px;color:#8a6d4d;margin:6px 0 0;line-height:1.6" data-i18n="demo_tip">手动输入一串音符，点播放就能听到示范。格式：音名 + 八度，冒号后跟拍数，如 C4:1；R 表示休止，如 R:1；不写拍数默认 1 拍。不连任何识别功能，示范只弹你输入的音符。</p>
+    <div class="row"><span class="cardtitle"><span data-i18n="demo">示范弹奏</span><button class="helpbtn" data-help="demo" aria-label="说明 / Help" aria-expanded="false">?</button></span><span style="display:flex;gap:6px"><button class="smallbtn" id="demoExampleBtn" data-i18n="demo_example">填入示例</button><button class="smallbtn" id="demoStopBtn" data-i18n="demo_stop">■ 停止</button></span></div>
+    <p class="helpbox" data-helpbox="demo" data-i18n="demo_tip">手动输入一串音符，点播放就能听到示范。格式：音名 + 八度，冒号后跟拍数，如 C4:1；R 表示休止，如 R:1；不写拍数默认 1 拍。不连任何识别功能，示范只弹你输入的音符。</p>
     <textarea class="demoinput" id="demoInput" data-i18n-placeholder="demo_ph" placeholder="如：C4:1 C4:1 G4:1 G4:1 A4:1 A4:1 G4:2"></textarea>
     <div class="demorow"><span style="font-size:13px;color:#8a6d4d" data-i18n="demo_speed">速度</span><input type="range" id="demoSpeed" min="0.5" max="2" step="0.25" value="1"><span id="demoSpeedLabel" style="font-size:13px;color:#8a6d4d">1×</span><button class="smallbtn" id="demoPlayBtn" data-i18n="demo_play">▶ 播放示范</button></div>
     <div class="demorow"><span style="font-size:13px;color:#8a6d4d" data-i18n="demo_section">分段</span><span style="font-size:13px;color:#8a6d4d" data-i18n="demo_from">从第</span><input class="pieceinput" id="demoFrom" inputmode="numeric" style="max-width:56px" placeholder="1"><span style="font-size:13px;color:#8a6d4d" data-i18n="demo_from_unit">个音</span><span style="font-size:13px;color:#8a6d4d" data-i18n="demo_to">到第</span><input class="pieceinput" id="demoTo" inputmode="numeric" style="max-width:56px"><span style="font-size:13px;color:#8a6d4d" data-i18n="demo_to_unit">个音</span><span style="font-size:13px;color:#8a6d4d" data-i18n="demo_all_hint">留空 = 整首</span></div>
@@ -106,8 +133,8 @@
   </div>
 
   <div class="card">
-    <div class="row"><span data-i18n="follow">对照练习</span><span style="display:flex;gap:6px"><button class="smallbtn" id="followStartBtn" data-i18n="follow_start">▶ 开始对照</button><button class="smallbtn" id="followStopBtn" data-i18n="follow_stop">■ 停止对照</button></span></div>
-    <p style="font-size:13px;color:#8a6d4d;margin:6px 0 0;line-height:1.6" data-i18n="follow_tip">对照当前曲子保存的示范音符逐音练习：弹对当前音就变绿前进，弹错变红停在原地重试。先在曲目库选曲子并保存示范音符，再点开始练琴，弹琴时对照自动进行。</p>
+    <div class="row"><span class="cardtitle"><span data-i18n="follow">对照练习</span><button class="helpbtn" data-help="follow" aria-label="说明 / Help" aria-expanded="false">?</button></span><span style="display:flex;gap:6px"><button class="smallbtn" id="followStartBtn" data-i18n="follow_start">▶ 开始对照</button><button class="smallbtn" id="followStopBtn" data-i18n="follow_stop">■ 停止对照</button></span></div>
+    <p class="helpbox" data-helpbox="follow" data-i18n="follow_tip">对照当前曲子保存的示范音符逐音练习：弹对当前音就变绿前进，弹错变红停在原地重试。先在曲目库选曲子并保存示范音符，再点开始练琴，弹琴时对照自动进行。</p>
     <div style="text-align:center;margin-top:10px">
       <div style="font-size:13px;color:#8a6d4d" data-i18n="follow_expected">当前应弹</div>
       <div id="followExpected" style="font-size:40px;font-weight:800;min-height:48px">—</div>
@@ -116,28 +143,11 @@
       <div id="followScore" style="font-size:14px;font-weight:700;margin-top:4px"></div>
     </div>
     <div class="demorow" style="justify-content:center"><button class="smallbtn" id="followSkipBtn" data-i18n="follow_skip">跳过当前音</button><button class="smallbtn" id="followListenBtn" data-i18n="follow_listen">🔊 听正确音</button></div>
-    <div class="demorow" style="justify-content:center"><span style="font-size:13px;color:#8a6d4d" data-i18n="metro">节拍器</span><input type="range" id="metroBpm" min="40" max="208" step="1" value="60"><span id="metroBpmLabel" style="font-size:13px;color:#8a6d4d">60 BPM</span><span id="metroBeat" style="font-size:18px;font-weight:800;min-width:20px;text-align:center">–</span><button class="smallbtn" id="metroToggleBtn" data-i18n="metro_start">▶ 节拍器</button></div>
-    <p style="font-size:13px;color:#8a6d4d;margin:8px 0 0;line-height:1.6" data-i18n="metro_tip">节拍器是练琴的拍子基准：先定好速度再跟弹，下一版才能据此判断抢拍还是拖拍。第一拍声音高一点、数字变绿。</p>
+    <div class="demorow" style="justify-content:center"><span class="cardtitle"><span data-i18n="metro">节拍器</span><button class="helpbtn" data-help="metro" aria-label="说明 / Help" aria-expanded="false">?</button></span><input type="range" id="metroBpm" min="40" max="208" step="1" value="60"><span id="metroBpmLabel" style="font-size:13px;color:#8a6d4d">60 BPM</span><span id="metroBeat" style="font-size:18px;font-weight:800;min-width:20px;text-align:center">–</span><button class="smallbtn" id="metroToggleBtn" data-i18n="metro_start">▶ 节拍器</button></div>
+    <p class="helpbox" data-helpbox="metro" data-i18n="metro_tip">节拍器是练琴的拍子基准：先定好速度再跟弹，下一版才能据此判断抢拍还是拖拍。第一拍声音高一点、数字变绿。</p>
     <p style="font-size:13px;color:#8a6d4d;margin:8px 0 0" id="followMsg"></p>
     <p style="font-size:13px;color:#1e6b2e;margin:8px 0 0;font-weight:700" id="followAdvice"></p>
     <p style="font-size:13px;color:#7a5a00;margin:8px 0 0" id="followRhythm"></p>
-  </div>
-
-  <div class="card">
-    <div class="timer">
-      <div id="time">00:00</div>
-      <div><span id="status" class="nosound" data-i18n="st_idle">未开始</span></div>
-      <div class="note"><span id="noteName">—</span> <small id="noteFreq"></small></div>
-    </div>
-    <div class="meter"><div id="level"></div></div>
-    <div class="meta"><span id="micState" data-i18n="mic_off">麦克风：未开启</span><span id="todayTotal"></span></div>
-    <div id="debug" style="font-size:12px;color:#8a6d4d;margin-top:6px;word-break:break-all">调试：未开始</div>
-    <div class="btns">
-      <button class="big" id="startBtn" data-i18n="start">▶ 开始练琴</button>
-      <button class="big" id="pauseBtn" disabled data-i18n="pause">⏸ 暂停</button>
-      <button class="big" id="endBtn" disabled data-i18n="end">■ 结束</button>
-    </div>
-    <p style="font-size:13px;color:#8a6d4d;line-height:1.6" data-i18n="tip">把手机放在琴边，点开始后只有听到正常弹琴声才计时。乱弹、说话、走开都不计。</p>
   </div>
 
   <div class="card" id="reportCard" style="display:none">
@@ -146,9 +156,9 @@
   </div>
 
   <div class="card">
-    <div class="row"><span data-i18n="sensitivity">灵敏度</span><span id="sensLabel">中</span></div>
+    <div class="row"><span class="cardtitle"><span data-i18n="sensitivity">灵敏度</span><button class="helpbtn" data-help="sens" aria-label="说明 / Help" aria-expanded="false">?</button></span><span id="sensLabel">中</span></div>
     <input type="range" id="sens" min="20" max="100" value="80">
-    <p style="font-size:13px;color:#8a6d4d;margin:6px 0 0" data-i18n="sens_tip">调高更容易计入轻声弹琴，但也更容易把说话误计入；调低则相反。</p>
+    <p class="helpbox" data-helpbox="sens" data-i18n="sens_tip">调高更容易计入轻声弹琴，但也更容易把说话误计入；调低则相反。</p>
   </div>
 
   <div class="card">
@@ -158,8 +168,8 @@
   </div>
 
   <div class="card">
-    <div class="row"><span data-i18n="sync">同步设置（可选）</span><span style="display:flex;gap:6px"><button class="smallbtn" id="syncSaveBtn" data-i18n="sync_save">保存同步设置</button><button class="smallbtn" id="syncClearBtn" data-i18n="sync_clear">清除</button></span></div>
-    <p style="font-size:13px;color:#8a6d4d;margin:6px 0 0;line-height:1.6" data-i18n="sync_tip">默认关闭，记录只存在这台设备上。后端部署好以后，把地址和暗号（或 anon key）填在这里保存，就会开始同步；设置只存这台设备，不进备份文件，也不会发到别处。</p>
+    <div class="row"><span class="cardtitle"><span data-i18n="sync">同步设置（可选）</span><button class="helpbtn" data-help="sync" aria-label="说明 / Help" aria-expanded="false">?</button></span><span style="display:flex;gap:6px"><button class="smallbtn" id="syncSaveBtn" data-i18n="sync_save">保存同步设置</button><button class="smallbtn" id="syncClearBtn" data-i18n="sync_clear">清除</button></span></div>
+    <p class="helpbox" data-helpbox="sync" data-i18n="sync_tip">默认关闭，记录只存在这台设备上。后端部署好以后，把地址和暗号（或 anon key）填在这里保存，就会开始同步；设置只存这台设备，不进备份文件，也不会发到别处。</p>
     <select class="piecesel" id="syncProvider">
       <option value="" data-i18n="sync_off">关闭同步（只存本机）</option>
       <option value="apps_script">Google Apps Script</option>
@@ -170,18 +180,19 @@
     <p style="font-size:13px;color:#8a6d4d;margin:8px 0 0" id="syncStatus"></p>
   </div>
 
-  <div class="warn">
-    <b data-i18n="honest_title">v0.1 诚实说明：</b><span data-i18n="honest"> 这是启发式检测（音量 + 基频自相关 + 频谱平坦度），不是小叶子级别的 AI 识别。快速跑动、弹得很轻可能少计；离麦克风很近的大声说话可能误计。停下后有 15 秒宽限（看谱、摸音都算），15 秒内再弹就接着计，超过 15 秒没声才暂停。麦克风检测只能在真机上测试，无头测试无法验证。</span>
+  <div class="row" style="justify-content:center"><span class="cardtitle"><span data-i18n="honest_title">v0.1 诚实说明：</span><button class="helpbtn" data-help="honest" aria-label="说明 / Help" aria-expanded="false">?</button></span></div>
+  <div class="warn helpbox" data-helpbox="honest">
+    <span data-i18n="honest"> 这是启发式检测（音量 + 基频自相关 + 频谱平坦度），不是小叶子级别的 AI 识别。快速跑动、弹得很轻可能少计；离麦克风很近的大声说话可能误计。停下后有 15 秒宽限（看谱、摸音都算），15 秒内再弹就接着计，超过 15 秒没声才暂停。麦克风检测只能在真机上测试，无头测试无法验证。</span>
   </div>
 
-  <footer>毛豆琴音 v0.1.19 · <span data-i18n="foot">记录和照片只存在这台设备上（localStorage）</span></footer>
+  <footer>毛豆琴音 v0.1.20 · <span data-i18n="foot">记录和照片只存在这台设备上（localStorage）</span></footer>
 </div>
 <div id="lightbox"><img id="lightboxImg" alt=""><div data-i18n="score_close">点一下关闭</div></div>
 
 <script>
 const I18N = {
   zh: {
-    title:'毛豆琴音', subtitle:'只给真正的弹琴计时 · Piano time only', who:'今天谁练琴？', brother:'哥哥', sister:'妹妹',
+    title:'毛豆琴音', timer_title:'练琴计时', help_label:'说明', subtitle:'只给真正的弹琴计时 · Piano time only', who:'今天谁练琴？', brother:'哥哥', sister:'妹妹',
     st_idle:'未开始', st_playing:'弹琴中 ✓', st_grace:'看谱间隙，继续计时', st_nosound:'没听到琴声，暂停中', st_noise:'噪音，不计入', st_manual:'已暂停', st_micdenied:'麦克风未授权',
     mic_off:'麦克风：未开启', mic_on:'麦克风：已开启', start:'▶ 开始练琴', pause:'⏸ 暂停', resume:'▶ 继续', end:'■ 结束',
     tip:'把手机放在琴边，点开始后只有听到正常弹琴声才计时。乱弹、说话、走开都不计。',
@@ -214,7 +225,7 @@ const I18N = {
     follow:'Follow-along practice', follow_tip:'Practice note by note against this piece\u2019s saved demo notes: a correct note turns green and moves on, a wrong note turns red and stays for another try, and shows which note was expected, which note you played, and how many semitones too high or low, plus a one-line tip on how to fix it \u2014 tap “Hear correct note” to hear the right note \u2014 without interrupting the timer. With the metronome on, it also lines up on the first correct note and estimates rushing or dragging — for reference only, never counted right or wrong. Pick a piece in Pieces and save its demo notes first, then press Start practice \u2014 follow-along runs automatically while you play.', follow_start:'▶ Start follow-along', follow_stop:'■ Stop follow-along', follow_skip:'Skip this note', follow_listen:'🔊 Hear correct note', follow_expected:'Now play', follow_played:'You played', follow_progress:'Note {i} / {n}', follow_score:'Correct {ok} · Wrong {bad}', follow_done:'Follow-along complete!', follow_wrong:'Wrong note \u2014 try this one again.', follow_hint:'Expected {expected}, you played {played}, {n} {semi} too {dir} \u2014 try this note again.', follow_dir_high:'high', follow_dir_low:'low', follow_noseq:'This piece has no saved demo notes yet: type notes in Demo playback and press Save to current piece first.', follow_adv_high:'Too high: move {n} {semi} left and try this note again.', follow_adv_low:'Too low: move {n} {semi} right and try this note again.', follow_adv_same:'The pitch is right \u2014 check the score and play this note once more.', follow_adv_repeat:'Wrong on this note {n} times in a row: tap “Hear correct note” first, then play it slowly.', follow_adv_skipped:'Skipped {note}: hear the correct note first, then come back to it.', follow_rhythm_rush:'Rushing: about {ms} ms ahead of the beat — wait for the beat on the next note.', follow_rhythm_drag:'Dragging: about {ms} ms behind the beat — catch up with the beat on the next note.', follow_rhythm_ok:'Right on the beat — keep it up.',
     report:'Practice report', report_time:'Effective practice time', report_piece:'Piece', report_score:'Correct {ok} · Wrong {bad} · Skipped {skip}', report_accuracy:'Accuracy {n}%', report_topwrong:'Most-missed notes', report_topwrong_none:'No repeated mistakes', report_focus:'Focus next time', report_focus_text:'Notes {from}–{to} ({n} mistakes in total)', report_topwrong_advice:'Most-missed notes {notes} — practise them on their own a few more times', report_advice_skipped:'Skipped {notes}: practise these notes on their own next time', report_rhythm:'Rhythm: rushed {rush} · dragged {drag} · on beat {ok}', report_nofollow:'No follow-along this time — only the practice time was recorded.', report_allok:'All correct! Next time try a faster tempo or a new piece.', report_empty:'No practice report yet — finish a session and a summary will appear here.', report_sep:'; ', report_mood:'Mood this time', report_mood_note:'Heuristic label, for reference only: a rough guess from tempo, loudness, pitch range and steadiness — not professional emotion recognition.', report_mood_insufficient:'Too few notes this time to guess a mood — play a few more notes before finishing.', report_mood_compare:'Compared with last time', report_mood_compare_same:'Last time was also {prev} — same mood as last time.', report_mood_compare_stronger:'Last time was {prev} — more powerful than last time.', report_mood_compare_gentler:'Last time was {prev} — gentler than last time.', report_mood_compare_first:'First mood label for this piece — next session can be compared with this one.', mood_energetic:'Energetic', mood_bright:'Bright', mood_lively:'Lively', mood_gentle:'Gentle', mood_calm:'Calm', mood_reason_energetic:'Fast and loud', mood_reason_bright:'Wide pitch range, fairly quick', mood_reason_lively:'Fast but light', mood_reason_gentle:'Slow and soft', mood_reason_calm:'Steady tempo, small pitch range', metro:'Metronome', metro_start:'▶ Metronome', metro_stop:'■ Stop metronome', metro_tip:'The metronome is the beat reference for practice: with it on, follow-along lines up on the first correct note and estimates rushing or dragging for later notes — for reference only, never counted right or wrong. Beat 1 sounds higher and turns green.',
     sync:'Sync settings (optional)', sync_save:'Save sync settings', sync_clear:'Clear', sync_off:'Sync off (this device only)', sync_tip:'Off by default: records stay on this device. Once the backend is deployed, paste its address and passcode (or anon key) here and save to start syncing. Settings stay on this device, are not in backup files, and go nowhere else.', sync_url_ph:'Sync address, e.g. https://script.google.com/macros/s/…/exec', sync_secret_ph:'Passcode / anon key', sync_bad:'Sync settings incomplete: with a sync method chosen, fill in an https:// address and the passcode (or anon key).', sync_saved:'Sync settings saved.', sync_cleared:'Sync settings cleared. Records stay on this device.', sync_status_off:'Sync is off; records stay on this device. {n} waiting to sync.', sync_status_on:'Sync is on ({provider}). {n} waiting to sync.',
-    foot:'Records and photos stay on this device only (localStorage)'
+    timer_title:'Practice timer', help_label:'Help', foot:'Records and photos stay on this device only (localStorage)'
   }
 };
 let lang = localStorage.getItem('mdqy_lang') || 'zh';
@@ -223,6 +234,7 @@ function applyLang(){
   document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent = t(el.getAttribute('data-i18n')); });
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{ el.placeholder = t(el.getAttribute('data-i18n-placeholder')); });
   document.getElementById('langBtn').textContent = lang === 'zh' ? 'EN' : '中文';
+  document.querySelectorAll('.helpbtn').forEach(b=>{ if(b.setAttribute) b.setAttribute('aria-label', t('help_label')); });
   renderHistory(); updateSensLabel(); updateToday(); renderPieces(); renderScorePhotos(); renderFollow(); renderReport(loadReport()); renderSyncStatus();
 }
 document.getElementById('langBtn').onclick = ()=>{
@@ -230,6 +242,18 @@ document.getElementById('langBtn').onclick = ()=>{
   localStorage.setItem('mdqy_lang', lang);
   applyLang();
 };
+
+// ---- v0.1.20 小问号说明：大段文字默认藏起来，点 ? 才打开 ----
+function toggleHelp(name){
+  let nowOpen = false;
+  document.querySelectorAll('[data-helpbox="' + name + '"]').forEach(el=>{ nowOpen = !!el.classList.toggle('open'); });
+  document.querySelectorAll('[data-help="' + name + '"]').forEach(btn=>{
+    if(btn.setAttribute) btn.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
+    if(btn.classList) btn.classList.toggle('open', nowOpen);
+  });
+  return nowOpen;
+}
+document.querySelectorAll('.helpbtn').forEach(btn=>{ btn.onclick = ()=>toggleHelp(btn.getAttribute('data-help')); });
 
 // ---- state ----
 let child = 'Aaron';
