@@ -100,6 +100,7 @@
     </div>
     <div class="meter"><div id="level"></div></div>
     <div class="meta"><span id="micState" data-i18n="mic_off">麦克风：未开启</span><span id="todayTotal"></span></div>
+    <div id="streakLine" style="text-align:center;font-size:14px;font-weight:700;color:#e67e22;min-height:20px;margin-top:6px"></div>
     <div id="debug" class="helpbox" data-helpbox="timer" style="font-size:12px;word-break:break-all">调试：未开始</div>
     <div class="btns">
       <button class="big" id="startBtn" data-i18n="start">▶ 开始练琴</button>
@@ -194,14 +195,14 @@
   </div>
   </div>
 
-  <footer>毛豆琴音 v0.1.21 · <span data-i18n="foot">记录和照片只存在这台设备上（localStorage）</span></footer>
+  <footer>毛豆琴音 v0.1.22 · <span data-i18n="foot">记录和照片只存在这台设备上（localStorage）</span></footer>
 </div>
 <div id="lightbox"><img id="lightboxImg" alt=""><div data-i18n="score_close">点一下关闭</div></div>
 
 <script>
 const I18N = {
   zh: {
-    title:'毛豆琴音', timer_title:'练琴计时', help_label:'说明', parent_zone:'家长区', subtitle:'只给真正的弹琴计时 · Piano time only', who:'今天谁练琴？', brother:'哥哥', sister:'妹妹',
+    title:'毛豆琴音', timer_title:'练琴计时', help_label:'说明', parent_zone:'家长区', streak:'🔥 连续练琴 {n} 天', week_total:'本周 {time}', subtitle:'只给真正的弹琴计时 · Piano time only', who:'今天谁练琴？', brother:'哥哥', sister:'妹妹',
     st_idle:'未开始', st_playing:'弹琴中 ✓', st_grace:'看谱间隙，继续计时', st_nosound:'没听到琴声，暂停中', st_noise:'噪音，不计入', st_manual:'已暂停', st_micdenied:'麦克风未授权',
     mic_off:'麦克风：未开启', mic_on:'麦克风：已开启', start:'▶ 开始练琴', pause:'⏸ 暂停', resume:'▶ 继续', end:'■ 结束',
     tip:'把手机放在琴边，点开始后只有听到正常弹琴声才计时。乱弹、说话、走开都不计。',
@@ -234,7 +235,7 @@ const I18N = {
     follow:'Follow-along practice', follow_tip:'Practice note by note against this piece\u2019s saved demo notes: a correct note turns green and moves on, a wrong note turns red and stays for another try, and shows which note was expected, which note you played, and how many semitones too high or low, plus a one-line tip on how to fix it \u2014 tap “Hear correct note” to hear the right note \u2014 without interrupting the timer. With the metronome on, it also lines up on the first correct note and estimates rushing or dragging — for reference only, never counted right or wrong. Pick a piece in Pieces and save its demo notes first, then press Start practice \u2014 follow-along runs automatically while you play.', follow_start:'▶ Start follow-along', follow_stop:'■ Stop follow-along', follow_skip:'Skip this note', follow_listen:'🔊 Hear correct note', follow_expected:'Now play', follow_played:'You played', follow_progress:'Note {i} / {n}', follow_score:'Correct {ok} · Wrong {bad}', follow_done:'Follow-along complete!', follow_wrong:'Wrong note \u2014 try this one again.', follow_hint:'Expected {expected}, you played {played}, {n} {semi} too {dir} \u2014 try this note again.', follow_dir_high:'high', follow_dir_low:'low', follow_noseq:'This piece has no saved demo notes yet: type notes in Demo playback and press Save to current piece first.', follow_adv_high:'Too high: move {n} {semi} left and try this note again.', follow_adv_low:'Too low: move {n} {semi} right and try this note again.', follow_adv_same:'The pitch is right \u2014 check the score and play this note once more.', follow_adv_repeat:'Wrong on this note {n} times in a row: tap “Hear correct note” first, then play it slowly.', follow_adv_skipped:'Skipped {note}: hear the correct note first, then come back to it.', follow_rhythm_rush:'Rushing: about {ms} ms ahead of the beat — wait for the beat on the next note.', follow_rhythm_drag:'Dragging: about {ms} ms behind the beat — catch up with the beat on the next note.', follow_rhythm_ok:'Right on the beat — keep it up.',
     report:'Practice report', report_time:'Effective practice time', report_piece:'Piece', report_score:'Correct {ok} · Wrong {bad} · Skipped {skip}', report_accuracy:'Accuracy {n}%', report_topwrong:'Most-missed notes', report_topwrong_none:'No repeated mistakes', report_focus:'Focus next time', report_focus_text:'Notes {from}–{to} ({n} mistakes in total)', report_topwrong_advice:'Most-missed notes {notes} — practise them on their own a few more times', report_advice_skipped:'Skipped {notes}: practise these notes on their own next time', report_rhythm:'Rhythm: rushed {rush} · dragged {drag} · on beat {ok}', report_nofollow:'No follow-along this time — only the practice time was recorded.', report_allok:'All correct! Next time try a faster tempo or a new piece.', report_empty:'No practice report yet — finish a session and a summary will appear here.', report_sep:'; ', report_mood:'Mood this time', report_mood_note:'Heuristic label, for reference only: a rough guess from tempo, loudness, pitch range and steadiness — not professional emotion recognition.', report_mood_insufficient:'Too few notes this time to guess a mood — play a few more notes before finishing.', report_mood_compare:'Compared with last time', report_mood_compare_same:'Last time was also {prev} — same mood as last time.', report_mood_compare_stronger:'Last time was {prev} — more powerful than last time.', report_mood_compare_gentler:'Last time was {prev} — gentler than last time.', report_mood_compare_first:'First mood label for this piece — next session can be compared with this one.', mood_energetic:'Energetic', mood_bright:'Bright', mood_lively:'Lively', mood_gentle:'Gentle', mood_calm:'Calm', mood_reason_energetic:'Fast and loud', mood_reason_bright:'Wide pitch range, fairly quick', mood_reason_lively:'Fast but light', mood_reason_gentle:'Slow and soft', mood_reason_calm:'Steady tempo, small pitch range', metro:'Metronome', metro_start:'▶ Metronome', metro_stop:'■ Stop metronome', metro_tip:'The metronome is the beat reference for practice: with it on, follow-along lines up on the first correct note and estimates rushing or dragging for later notes — for reference only, never counted right or wrong. Beat 1 sounds higher and turns green.',
     sync:'Sync settings (optional)', sync_save:'Save sync settings', sync_clear:'Clear', sync_off:'Sync off (this device only)', sync_tip:'Off by default: records stay on this device. Once the backend is deployed, paste its address and passcode (or anon key) here and save to start syncing. Settings stay on this device, are not in backup files, and go nowhere else.', sync_url_ph:'Sync address, e.g. https://script.google.com/macros/s/…/exec', sync_secret_ph:'Passcode / anon key', sync_bad:'Sync settings incomplete: with a sync method chosen, fill in an https:// address and the passcode (or anon key).', sync_saved:'Sync settings saved.', sync_cleared:'Sync settings cleared. Records stay on this device.', sync_status_off:'Sync is off; records stay on this device. {n} waiting to sync.', sync_status_on:'Sync is on ({provider}). {n} waiting to sync.',
-    timer_title:'Practice timer', help_label:'Help', parent_zone:'Parent zone', foot:'Records and photos stay on this device only (localStorage)'
+    timer_title:'Practice timer', help_label:'Help', parent_zone:'Parent zone', streak:'🔥 {n}-day streak', week_total:'This week {time}', foot:'Records and photos stay on this device only (localStorage)'
   }
 };
 let lang = localStorage.getItem('mdqy_lang') || 'zh';
@@ -449,10 +450,37 @@ function todayStr(d){
   d = d || new Date();
   return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
 }
+// ---- v0.1.22 连续练琴天数 + 本周累计（孩子向鼓励，只读本地记录）----
+// streak：以今天（今天还没练则以昨天）为终点的连续有记录天数，早上没练不断签。
+// weekSeconds：本周一到周日的有效秒数。只算当前孩子、seconds>0 的记录。
+function practiceStats(hist, childName, today){
+  const days = {};
+  let weekSeconds = 0;
+  const d0 = new Date(today + 'T12:00:00');
+  const monday = new Date(d0); monday.setDate(d0.getDate() - ((d0.getDay() + 6) % 7));
+  const sunday = new Date(monday); sunday.setDate(monday.getDate() + 6);
+  const monStr = todayStr(monday), sunStr = todayStr(sunday);
+  (hist || []).forEach(x=>{
+    if(!x || x.child !== childName || !(x.seconds > 0) || typeof x.date !== 'string') return;
+    days[x.date] = true;
+    if(x.date >= monStr && x.date <= sunStr) weekSeconds += x.seconds;
+  });
+  let streak = 0;
+  const cursor = new Date(d0);
+  if(!days[todayStr(cursor)]) cursor.setDate(cursor.getDate() - 1);
+  while(days[todayStr(cursor)]){ streak++; cursor.setDate(cursor.getDate() - 1); }
+  return { streak: streak, weekSeconds: weekSeconds };
+}
 function updateToday(){
   const today = todayStr();
-  const total = loadHist().filter(x=>x.child===child && x.date===today).reduce((a,x)=>a+x.seconds,0);
+  const hist = loadHist();
+  const total = hist.filter(x=>x.child===child && x.date===today).reduce((a,x)=>a+x.seconds,0);
   document.getElementById('todayTotal').textContent = t('today') + ': ' + fmt(total*1000);
+  const stats = practiceStats(hist, child, today);
+  const parts = [];
+  if(stats.streak > 0) parts.push(t('streak').replace('{n}', stats.streak));
+  if(stats.weekSeconds > 0) parts.push(t('week_total').replace('{time}', fmtDur(stats.weekSeconds)));
+  document.getElementById('streakLine').textContent = parts.join(' · ');
 }
 function renderHistory(){
   const h = loadHist().slice().reverse().slice(0,20);
